@@ -1,0 +1,6 @@
+[
+    {
+        "keys": ["ctrl+alt+p"],
+        "command": "markdown_auto_preview"
+    }
+]
