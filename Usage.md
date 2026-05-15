@@ -27,3 +27,35 @@
 - **长时间运行稳定性**：数据同步采用单向服务端推送（Server-Sent Events）技术，依靠局部 DOM 替换刷新内容。避免了传统方案中全页面刷新造成的内存积累和磁盘 I/O 负担，即使长时间保持预览状态也不会导致编辑器或浏览器变卡。
 
 *(您可以安全地关闭此文档，该说明仅在初次安装时显示一次。)*
+
+---
+
+# MarkdownAutoPreview Usage Guide
+
+Welcome to the MarkdownAutoPreview plugin. This plugin provides a lightweight, real-time Markdown preview feature for Sublime Text.
+
+## Core Features
+
+1. **Start Preview**:
+   - **Keyboard Shortcut**: Press `Cmd+Option+P` (macOS) or `Ctrl+Alt+P` (Windows/Linux).
+   - **Context Menu**: Right-click in the editor and select **Markdown Auto Preview**.
+   - **Command Palette**: Open the command palette, search for and execute `Live in Browser`.
+
+2. **Tab Switching Synchronization**:
+   - Once the preview is started, switching to other `.md` file tabs in Sublime Text will automatically and instantly update the browser preview to match the currently active document. No need to restart the preview.
+
+3. **Custom Shortcuts**:
+   - If you need to change the shortcut, open `Preferences -> Key Bindings` and add the following rule to your user configuration to override it:
+     ```json
+     { "keys": ["ctrl+shift+m"], "command": "markdown_auto_preview" }
+     ```
+
+## Runtime Mechanism & Performance
+
+Regarding the background listener and performance, the plugin is designed with the following parameters:
+
+- **Zero Idle Resource Usage**: The communication service is built on the Python standard library using a thread blocking condition. When the editor content has no changes, the background listening logic is completely suspended, consuming 0% CPU cycles.
+- **Automatic Lifecycle Management**: The background local microservice is tightly bound to the Sublime Text main program's lifecycle. It only allocates a random local port upon plugin load and safely destroys itself when you fully exit Sublime Text, leaving no orphan processes.
+- **Long-Term Stability**: Data synchronization uses one-way Server-Sent Events (SSE) with partial DOM replacement for content updates. This avoids the memory accumulation and disk I/O burdens caused by full-page reloads in traditional solutions, ensuring neither the editor nor the browser lags even after long preview sessions.
+
+*(You can safely close this document; this guide is only shown once upon initial installation.)*
