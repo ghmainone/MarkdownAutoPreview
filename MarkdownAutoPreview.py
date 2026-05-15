@@ -132,20 +132,12 @@ def plugin_unloaded():
 # --- Sublime Text Event Listeners & Commands ---
 
 class MarkdownAutoPreviewListener(sublime_plugin.EventListener):
-    def __init__(self):
-        self._timer = None
-
-    def on_modified_async(self, view):
+    def on_post_save_async(self, view):
         # Only trigger for Markdown files
         if not self.is_markdown(view):
             return
 
-        # Simple Debouncer: waits 100ms after the last keystroke before pushing to browser
-        if self._timer:
-            self._timer.cancel()
-            
-        self._timer = threading.Timer(0.1, self.push_update, args=(view,))
-        self._timer.start()
+        self.push_update(view)
 
     def on_activated_async(self, view):
         # Instantly update preview when switching between different .md tabs
