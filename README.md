@@ -74,4 +74,4 @@ MarkdownAutoPreview 是一款为 Sublime Text 4 打造的快速、完全离线�
 
 当 Sublime Text 加载此插件时，它会在后台静默启动一个分配了随机端口的 TCP 守护进程。执行预览命令时，将自动使用浏览器打开此本地地址。
 
-在您打字编辑时，异步的防抖监听器会捕获文档的状态，并使用 `Condition.notify_all()` 推送机制唤醒服务。文本会通过 Server-Sent Events (`text/event-stream`) 协议流式推送到浏览器。浏览器的 V8 引擎接管渲染工作，使用 `marked.js` 解析 Markdown 并将其注入到 DOM 中。这保证了即使是非常庞大的 Markdown 文件，也不会影响编辑器的性能。
+在您保存编辑时，异步监听器会捕获文档的状态，并使用 `Condition.notify_all()` 推送机制唤醒服务。文本会通过 Server-Sent Events (`text/event-stream`) 协议流式推送到浏览器。浏览器的 V8 引擎接管渲染工作，使用 `marked.js` 解析 Markdown 并将其注入到 DOM 中。这保证了即使是非常庞大的 Markdown 文件，也不会影响编辑器的性能。�会影响编辑器的性能。��的 Markdown 文件，也不会影响编辑器的性能。

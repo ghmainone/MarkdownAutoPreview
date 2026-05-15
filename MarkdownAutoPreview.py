@@ -47,7 +47,7 @@ class SSEHandler(http.server.BaseHTTPRequestHandler):
                 # Event loop
                 while True:
                     with update_condition:
-                        # Will wait idly with 0% CPU until notify_all() is called by the typing listener
+                        # Will wait idly with 0% CPU until notify_all() is called by the save listener
                         update_condition.wait()
                         
                         data = json.dumps({"content": latest_content})

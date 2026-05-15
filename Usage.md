@@ -54,8 +54,10 @@ Welcome to the MarkdownAutoPreview plugin. This plugin provides a lightweight, r
 
 Regarding the background listener and performance, the plugin is designed with the following parameters:
 
-- **Zero Idle Resource Usage**: The communication service is built on the Python standard library using a thread blocking condition. When the editor content has no changes, the background listening logic is completely suspended, consuming 0% CPU cycles.
+- **Zero Idle Resource Usage**: The communication service is built on the Python standard library using a thread blocking condition. When you are not saving the editor content, the background listening logic is completely suspended, consuming 0% CPU cycles.
 - **Automatic Lifecycle Management**: The background local microservice is tightly bound to the Sublime Text main program's lifecycle. It only allocates a random local port upon plugin load and safely destroys itself when you fully exit Sublime Text, leaving no orphan processes.
 - **Long-Term Stability**: Data synchronization uses one-way Server-Sent Events (SSE) with partial DOM replacement for content updates. This avoids the memory accumulation and disk I/O burdens caused by full-page reloads in traditional solutions, ensuring neither the editor nor the browser lags even after long preview sessions.
 
-*(You can safely close this document; this guide is only shown once upon initial installation.)*
+*(You can safely close this document; this guide is only shown once upon initial installation.)*owser lags even after long preview sessions.
+
+*(You can safely close this document; this guide is only shown once upon initial installation.)*on initial installation.)*
